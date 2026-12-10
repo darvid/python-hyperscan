@@ -16,7 +16,7 @@ pip install hyperscan
 - Binary wheels are published for CPython 3.9–3.14 across Linux
   (manylinux2014/manylinux_2_28 and musllinux on x86_64 & aarch64),
   macOS 11+ universal2, and Windows AMD64.
-- Each wheel bundles the scanning engine (Vectorscan 5.4.12 on Unix,
+- Each wheel bundles the scanning engine (Vectorscan 5.4.14 on Unix,
   Intel Hyperscan 5.4.2 on Windows), PCRE 8.45 with UTF-8 + Unicode
   property support, Ragel, and Boost 1.87.0—no system packages
   required.
@@ -32,7 +32,7 @@ print(hyperscan.Database().info())
 PY
 ```
 
-Expect output similar to ``Version: 5.4.12 Features: ...`` confirming
+Expect output similar to ``Version: 5.4.14 Features: ...`` confirming
 the bundled engine.
 
 ## When to build from source

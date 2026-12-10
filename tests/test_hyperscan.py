@@ -531,3 +531,20 @@ def test_stream_scan_large_offset(database_stream, mocker):
             mocker.call(0,0,2**32+1,0,None)
         ],
     )
+
+
+@pytest.mark.parametrize("expression", [rb"/A\z", rb"/B\z"])
+@pytest.mark.parametrize("prefix_length", [14, 15, 16, 17, 31, 32])
+def test_block_scan_end_anchored_literals(expression, prefix_length):
+    # Vectorscan 5.4.12's double-shufti acceleration missed matches of short
+    # end-anchored literals for some input lengths (here prefixes of 15 to 32
+    # bytes). Fixed in Vectorscan 5.4.13.
+    db = hyperscan.Database(mode=hyperscan.HS_MODE_BLOCK)
+    db.compile(expressions=[rb"/A\z", rb"/B\z"], ids=[0, 1], elements=2)
+    expected_id = [rb"/A\z", rb"/B\z"].index(expression)
+    matches = []
+    db.scan(
+        b"a" * prefix_length + expression[:2],
+        match_event_handler=lambda id, start, end, flags, context: matches.append(id),
+    )
+    assert matches == [expected_id]

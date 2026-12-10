@@ -84,8 +84,8 @@ if(NOT HS_BUILD_LIB_ROOT OR NOT HS_SRC_ROOT)
     set(HYPERSCAN_REPO https://github.com/intel/hyperscan.git)
     message(STATUS "Using Hyperscan ${HYPERSCAN_VERSION} from ${HYPERSCAN_REPO}")
   else()
-    set(HYPERSCAN_VERSION 5.4.12)
-    set(HYPERSCAN_TAG vectorscan/5.4.12)
+    set(HYPERSCAN_VERSION 5.4.14)
+    set(HYPERSCAN_TAG vectorscan/5.4.14)
     set(HYPERSCAN_REPO https://github.com/VectorCamp/vectorscan.git)
     message(STATUS "Using VectorScan ${HYPERSCAN_VERSION} from ${HYPERSCAN_REPO}")
   endif()
@@ -472,6 +472,8 @@ if(HS_BUILD_REQUIRED)
     list(
       APPEND HS_CMAKE_ARGS
       -DSIMDE_BACKEND=${HS_USE_SIMDE_BACKEND}
+      # Vectorscan 5.4.13+ renamed the option to BUILD_SIMDE_BACKEND.
+      -DBUILD_SIMDE_BACKEND=${HS_USE_SIMDE_BACKEND}
       -DRAGEL=${RAGEL_EXECUTABLE}
       -DPCRE_BUILD_SOURCE=ON
       -DBUILD_STATIC_LIBS=ON
@@ -496,7 +498,7 @@ if(HS_BUILD_REQUIRED)
     set(HS_TARGETS --target hs --target hs_runtime --target chimera --target pcre)
   endif()
 
-  # Vectorscan 5.4.12 uses -march=x86-64-v2 in cflags-x86.cmake and
+  # Vectorscan 5.4.12+ uses -march=x86-64-v2 in cflags-x86.cmake and
   # archdetect.cmake, but GCC <11 (e.g. manylinux2014 devtoolset) does
   # not recognize this value. Patch it to use "nehalem" which provides
   # the same SSE4.2 baseline and is supported by all GCC versions.
