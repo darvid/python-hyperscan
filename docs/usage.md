@@ -20,7 +20,7 @@ following caveats or exceptions:
     how the Hyperscan compiler C API works, including supported pattern
     constructs and matching modes.
 
-The packaged wheels vendor Vectorscan 5.4.12 (Linux/macOS) or Hyperscan
+The packaged wheels vendor Vectorscan 5.4.14 (Linux/macOS) or Hyperscan
 5.4.2 (Windows). When targeting a system-provided engine, ensure it is
 Hyperscan/Vectorscan ``5.4`` or newer.
 
@@ -51,7 +51,7 @@ db.compile(
     expressions=expressions, ids=ids, elements=len(patterns), flags=flags
 )
 print(db.info().decode())
-# Version: 5.4.12 Features: AVX2 Mode: BLOCK
+# Version: 5.4.14 Features: AVX2 Mode: BLOCK
 ```
 
 ## Match Event Handling
